@@ -10,7 +10,11 @@ from Register.register import register
 from Home.home import home
 
 # Creating an instance of the fast api class 
-app = FastAPI() 
+app = FastAPI(
+    docs_url=None,
+    redoc_url=None, 
+    openapi_url=None
+)
 
 # Defining the client origins 
 origins = [

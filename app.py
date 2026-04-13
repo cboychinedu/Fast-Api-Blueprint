@@ -1,13 +1,38 @@
+#!/usr/bin/env python3 
+
+# =================================================================
+# Author: Engr. Mbonu Chinedum 
+# Date Created: 2026-03-30 7:17:56 PM
+# Date Modified: 2026-04-05 5:43:33 AM
+# Location: Nigeria (Tinubu Administration)
+# 
+# LICENSE: Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC)
+# =================================================================
+# This software is provided as Open Source for educational and 
+# personal use. You are free to:
+#   - SHARE: Copy and redistribute the material in any medium.
+#   - ADAPT: Remix, transform, and build upon the material.
+#
+# UNDER THE FOLLOWING TERMS:
+#   - ATTRIBUTION: You must give appropriate credit to the author.
+#   - NON-COMMERCIAL: You may NOT use the material for commercial 
+#     purposes. This software cannot be sold or used for profit.
+# =================================================================
+
 # Importing the necessary modules 
 import uvicorn
 from fastapi import FastAPI
 from Logs.logger import LoggingMiddleware
+from dotenv import load_dotenv, find_dotenv
 from fastapi.middleware.cors import CORSMiddleware
 
 # Importing the necessary routes 
-from Login.login import login
-from Register.register import register
-from Home.home import home
+from Routes.Home.home import home
+from Routes.Login.login import login
+from Routes.Register.register import register
+
+# Loading the environment variables 
+load_dotenv(find_dotenv(), verbose=True)
 
 # Creating an instance of the fast api class 
 app = FastAPI(
